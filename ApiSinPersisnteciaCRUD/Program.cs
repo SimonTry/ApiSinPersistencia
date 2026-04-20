@@ -1,3 +1,5 @@
+using ApiSinPersisnteciaCRUD.Interfaces;
+using ApiSinPersisnteciaCRUD.Services;
 using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,6 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+//Agregamos en el scope del propyecto por medio de la inyección de depedendcias las clases e interfaces
+// que tienen los métodos CRUD para hacer las operaciones básicas desde el controlador
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 
